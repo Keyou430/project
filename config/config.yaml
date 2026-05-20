@@ -1,0 +1,33 @@
+# ============================================================
+# 外国新闻自媒体自动化流水线 — 全局配置文件
+# ============================================================
+
+# --- Telegram API 凭证 (https://my.telegram.org) ---
+tg_api_id: 0                # 替换为你的 api_id (整数)
+tg_api_hash: ""             # 替换为你的 api_hash (字符串)
+tg_phone: ""                # 绑定的手机号 (首次登录用)
+
+# --- 目标监听频道 (用户名列表) ---
+target_channels:
+  - example_news_channel
+  # - another_channel
+
+# --- LLM 大模型配置 ---
+llm:
+  provider: "openai"                        # openai / deepseek / custom
+  api_key: ""                               # API Key
+  api_base: "https://api.openai.com/v1"     # 兼容 OpenAI 协议的地址
+  model: "gpt-4o"                           # 使用的模型名称
+  temperature: 0.7
+  max_tokens: 4096
+
+# --- 内容过滤规则 ---
+content_filter:
+  min_text_length: 30                       # 最短文本长度 (字符)
+  dedup_hash_size: 50000                    # 内存去重哈希集合上限
+
+# --- 输出控制 ---
+output:
+  podcast_dir: "outputs/podcasts"
+  video_dir: "outputs/videos"
+  log_file: "outputs/pipeline.log"
